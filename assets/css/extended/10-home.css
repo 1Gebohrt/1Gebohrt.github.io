@@ -296,6 +296,19 @@
   opacity: 0.9;
 }
 
+:root[data-theme="dark"] .ticker {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .ticker-track span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+:root[data-theme="dark"] .ticker-track i {
+  color: #ffc48f;
+  opacity: 1;
+}
+
 @keyframes ticker {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(-50%, 0, 0); }
