@@ -33,6 +33,7 @@
       el.classList.add("is-in");
     });
   } else {
+    document.documentElement.classList.add("reveal-on");
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {

@@ -696,15 +696,18 @@ img, svg {
   display: none !important;
 }
 
-/* — 入场动画 — */
+/* — 入场动画（只在 JS 可用时才隐藏，避免脚本失败导致内容不可见） — */
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.reveal.is-in {
+html.reveal-on .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+html.reveal-on .reveal.is-in {
   opacity: 1;
   transform: none;
 }

@@ -440,7 +440,7 @@
   animation: drift 19s ease-in-out infinite reverse;
 }
 
-.outro > * {
+.outro > *:not(.outro-blob) {
   position: relative;
   z-index: 1;
 }

@@ -135,22 +135,31 @@
   }
 
   .stats {
-    flex-wrap: wrap;
-    gap: 4px;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: min(94%, 420px);
+    padding: 13px 6px;
+    border-radius: 20px;
   }
 
   .stats li {
-    flex: 1 1 44%;
+    flex: 1 1 0;
     min-width: 0;
-    padding: 6px 8px;
+    padding: 4px 4px;
   }
 
   .stats li + li {
-    border-left: none;
+    border-left: 1px dashed rgba(125, 114, 144, 0.22);
   }
 
-  .stats li:nth-child(2) {
-    border-left: 1px dashed rgba(125, 114, 144, 0.22);
+  .stats strong {
+    font-size: 21px;
+  }
+
+  .stats span {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    text-align: center;
   }
 
   .section {
