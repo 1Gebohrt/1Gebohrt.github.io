@@ -47,7 +47,7 @@ copyright = "© 2026 Gebohrt"
   keywords = ["Gebohrt", "博客", "技术笔记", "生活随笔", "教程"]
   author = "Gebohrt"
   # 全站头像：换头像只改这一行 + 替换 static/ 里的图片文件
-  avatar = "/avatar.svg"
+  avatar = "/avatar.jpg"
   DateFormat = "2006-01-02"
   defaultTheme = "auto"
   ShowReadingTime = true
