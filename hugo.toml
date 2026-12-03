@@ -5,7 +5,7 @@
 #  布局：layouts/*
 # =============================================================
 
-baseURL = "https://gebohrt.example.com/"
+baseURL = "https://1Gebohrt.github.io/"
 locale = "zh-cn"
 defaultContentLanguage = "zh-cn"
 title = "Gebohrt"
