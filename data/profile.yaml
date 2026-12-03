@@ -1,0 +1,97 @@
+# =============================================================
+#  首页文案（改这里就能改首页，不用动模板）
+#  文章列表以 content/ 为准，这里只放「精选」和装饰性数据
+# =============================================================
+
+siteName: "Gebohrt"
+name: "Gebohrt"
+handle: "gebohrt"
+avatar: "/avatar.svg"
+mood: "今天也在慢慢长大 🌱"
+
+# 首页 Banner 上的三行字
+banner:
+  eyebrow: "欢迎光临我的小站"
+  title: "把日子过成\n可以翻回去看的样子"
+  subtitle: "技术笔记、生活碎片和一点点手绘。\n慢慢写，认真活，偶尔走神。"
+  primaryText: "开始逛逛"
+  primaryUrl: "/posts/"
+  secondaryText: "认识我"
+  secondaryUrl: "/about/"
+
+# Banner 下方的小数字
+stats:
+  - dynamic: postCount
+    label: "篇文字"
+  - dynamic: wordCount
+    label: "个字"
+  - value: "2026"
+    label: "年开始写"
+
+# 三个「我在做什么」小卡
+cards:
+  - icon: "pen"
+    title: "写点东西"
+    desc: "把折腾系统、写代码的过程记下来，尽量写成别人能照着做的样子。"
+    url: "/posts/"
+    tint: "peach"
+  - icon: "layers"
+    title: "做点工具"
+    desc: "用 Python 和网页做小东西，解决自己每天都会遇到的小麻烦。"
+    url: "/projects/"
+    tint: "lilac"
+  - icon: "book"
+    title: "读点书"
+    desc: "技术书之外更爱看随笔和科幻，正在练习把复杂的事讲得轻一点。"
+    url: "/about/"
+    tint: "mint"
+
+# 首页底部的一句话
+outro:
+  title: "如果你也在折腾同样的事"
+  desc: "欢迎来信聊聊，或者从 RSS 订阅这里——更新不频繁，但每篇都认真写。"
+  email: "hello@example.com"
+
+links:
+  github: "https://github.com/gebohrt"
+  email: "mailto:hello@example.com"
+
+# 项目（/projects/ 页面的数据源，首页不展示）
+projects:
+  - name: "Gebohrt 小站"
+    summary: "就是你现在看到的这个站。Hugo 生成，插画和玻璃质感全部手写，没有前端框架，也没有依赖任何在线服务。"
+    role: "独立开发"
+    stack: ["Hugo", "HTML/CSS/JS"]
+    status: "运行中"
+    link: "https://github.com/gebohrt"
+    site: "https://gebohrt.example.com/"
+
+  - name: "待补充：第一个小工具"
+    summary: "把项目名、一句话说明、技术栈和仓库链接填进来就会出现在这里。写清楚「解决了什么问题」比罗列技术名词更好看。"
+    role: "独立开发"
+    stack: ["Python"]
+    status: "模板占位"
+    link: ""
+    site: ""
+
+  - name: "待补充：第二个小工具"
+    summary: "脚本、课程作业、开源贡献都算项目。状态写「在做 / 已归档 / 停更」都行，真实比好看重要。"
+    role: "参与开发"
+    stack: ["C / C++"]
+    status: "模板占位"
+    link: ""
+    site: ""
+
+# 首页滚动的小标签
+ticker:
+  - "Hugo"
+  - "Python"
+  - "C / C++"
+  - "JavaScript"
+  - "Linux"
+  - "Windows"
+  - "Git"
+  - "Markdown"
+  - "手绘"
+  - "City Pop"
+  - "咖啡"

@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $pages := .Pages -}}
+{{- $pag := .Paginate $pages -}}
+{{- $all := where site.RegularPages "Section" "in" (slice "posts" "notes" "life") -}}
+
+<header class="list-head">
+  <div class="list-head-inner">
+    <span class="sticker sticker-lilac">
+      {{- if eq .Kind "term" }}{{ with .Parent }}{{ .Title }}{{ end }}{{ else }}{{ .Title }}{{ end -}}
+    </span>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="list-desc">{{ . }}</p>{{ end }}
+    <p class="list-count">{{ len $all }} 篇文字正在这里慢慢长出来</p>
+  </div>
+  <div class="list-deco" aria-hidden="true">
+    <span class="deco-blob d1"></span>
+    <span class="deco-blob d2"></span>
+    <span class="deco-star">✦</span>
+  </div>
+</header>
+
+<div class="post-grid">
+  {{- range $i, $e := $pag.Pages }}
+    {{- partial "post-card.html" (dict "page" $e "i" $i) -}}
+  {{- end }}
+</div>
+
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pager" aria-label="分页">
+  {{- with $pag.Prev }}<a class="pager-btn" href="{{ .URL }}">← 上一页</a>{{ end }}
+  <span class="pager-info">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+  {{- with $pag.Next }}<a class="pager-btn" href="{{ .URL }}">下一页 →</a>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

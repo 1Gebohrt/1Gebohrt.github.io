@@ -1,0 +1,42 @@
+# =============================================================
+#  友链数据（/friends/ 页面）
+#  加朋友：在 inspirations / friends 下按格式追加一条即可
+# =============================================================
+
+# 本站信息（交换友链时对方需要的那几行）
+me:
+  name: "Gebohrt"
+  desc: "技术笔记、生活随笔和一点点插画。慢慢写，认真活。"
+  url: "https://gebohrt.example.com/"
+  avatar: "/avatar.svg"
+
+# 灵感来源：这个站的样子从这些地方偷师
+inspirations:
+  - name: "殘月的小窝"
+    url: "https://x0.fan/"
+    desc: "Reborn from the ashes."
+    emoji: "🌙"
+    tint: "lilac"
+    tags: ["设计", "随笔"]
+  - name: "GooseBlog"
+    url: "https://blog.goose.cc.cd/"
+    desc: "鹅滴博客嘎嘎，热热闹闹的技术小屋。"
+    emoji: "🪿"
+    tint: "peach"
+    tags: ["技术", "教程"]
+
+# 朋友的小站（把示例换成真实的朋友即可）
+friends:
+  - name: "你的朋友 A"
+    url: "https://example.com/"
+    desc: "这里放一句对方的站点简介，二十字左右最好看。"
+    emoji: "🌻"
+    tint: "mint"
+    tags: ["生活"]
+
+  - name: "你的朋友 B"
+    url: "https://example.com/"
+    desc: "如果暂时没有朋友可以写，就把这两张卡片删掉，页面会自动变成一句邀请。"
+    emoji: "🍊"
+    tint: "peach"
+    tags: ["技术"]

@@ -1,0 +1,147 @@
+{{- /*
+  首页 Banner 插画：一层手绘感的黄昏山谷
+  - 纯 SVG，跟随深浅色主题只改天空色（.hero-art 内部有 CSS 变量）
+  - aria-hidden，纯装饰；文字在 .hero-copy 里
+*/ -}}
+<svg class="hero-art" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ha-sky" x1="120" y1="0" x2="1220" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF3E2"/>
+      <stop offset=".38" stop-color="#FFE0E9"/>
+      <stop offset=".72" stop-color="#E6DBFF"/>
+      <stop offset="1" stop-color="#CFE6FF"/>
+    </linearGradient>
+    <radialGradient id="ha-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFDF4"/>
+      <stop offset=".55" stop-color="#FFF0BE"/>
+      <stop offset="1" stop-color="#FFE29A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ha-far" x1="0" y1="440" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BDB4F5"/>
+      <stop offset="1" stop-color="#A9A0EC"/>
+    </linearGradient>
+    <linearGradient id="ha-mid" x1="0" y1="520" x2="0" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FDCC4"/>
+      <stop offset="1" stop-color="#6FCBAF"/>
+    </linearGradient>
+    <linearGradient id="ha-near" x1="0" y1="600" x2="0" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC7A3"/>
+      <stop offset="1" stop-color="#FFB18A"/>
+    </linearGradient>
+    <linearGradient id="ha-orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="ha-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- 天 -->
+  <rect width="1440" height="820" fill="url(#ha-sky)"/>
+
+  <!-- 太阳与光晕 -->
+  <circle cx="1130" cy="216" r="210" fill="url(#ha-sun)"/>
+  <circle cx="1130" cy="216" r="74" fill="#FFF7DE"/>
+  <circle cx="1130" cy="216" r="74" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="1130" cy="216" r="104" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <!-- 云 -->
+  <g fill="#FFFFFF" opacity=".78">
+    <path d="M236 214c-16 0-29-13-29-29s13-29 29-29c4-24 24-42 49-42 27 0 49 21 50 47 19 2 34 18 34 38 0 21-17 38-38 38H262c-14 0-26-11-26-23Z"/>
+    <path d="M612 154c-11 0-19-9-19-19s8-19 19-19c3-16 16-28 33-28 18 0 33 14 34 31 13 1 23 12 23 26s-12 26-26 26h-64c-9 0-17-8-17-17Z" opacity=".7"/>
+    <path d="M842 302c-9 0-16-7-16-16s7-16 16-16c2-13 13-23 27-23 15 0 27 12 28 26 10 1 19 10 19 21 0 12-10 22-22 22h-52c-7 0-13-6-13-14Z" opacity=".55"/>
+  </g>
+
+  <!-- 星星 -->
+  <g fill="#FFFFFF" opacity=".9">
+    <path d="M404 96l4.6 11.4L420 112l-11.4 4.6L404 128l-4.6-11.4L388 112l11.4-4.6Z"/>
+    <path d="M980 118l3.4 8.6 8.6 3.4-8.6 3.4-3.4 8.6-3.4-8.6-8.6-3.4 8.6-3.4Z" opacity=".8"/>
+    <path d="M690 62l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6Z" opacity=".7"/>
+  </g>
+
+  <!-- 鸟 -->
+  <g fill="none" stroke="#6B5F8C" stroke-width="3.4" stroke-linecap="round" opacity=".55">
+    <path d="M300 320c8-9 16-9 24 0 8-9 16-9 24 0"/>
+    <path d="M376 288c6-7 12-7 18 0 6-7 12-7 18 0" opacity=".8"/>
+    <path d="M226 268c5-6 10-6 15 0 5-6 10-6 15 0" opacity=".6"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 640c150-120 250-180 380-150 120 28 180 96 300 84 130-14 210-120 340-104 130 16 220 96 420 128v242H0Z" fill="url(#ha-far)" opacity=".85"/>
+  <!-- 中景山 -->
+  <path d="M0 704c170-96 260-120 380-88 120 32 190 92 316 84 140-9 218-92 356-78 130 13 236 78 388 104v114H0Z" fill="url(#ha-mid)"/>
+
+  <!-- 松树 -->
+  <g stroke="#2F6E60" stroke-width="4" stroke-linejoin="round">
+    <g fill="#57C3A6">
+      <path d="M238 606l-38 66h76Z"/>
+      <path d="M238 566l-30 52h60Z"/>
+      <path d="M238 534l-22 40h44Z"/>
+    </g>
+    <g fill="#4FB79B" transform="translate(120 -26) scale(.82)">
+      <path d="M238 606l-38 66h76Z"/>
+      <path d="M238 566l-30 52h60Z"/>
+      <path d="M238 534l-22 40h44Z"/>
+    </g>
+    <g fill="#6BD0B4" transform="translate(-64 10) scale(.66)">
+      <path d="M238 606l-38 66h76Z"/>
+      <path d="M238 566l-30 52h60Z"/>
+      <path d="M238 534l-22 40h44Z"/>
+    </g>
+    <g fill="#4FB79B" transform="translate(1120 -6) scale(.9)">
+      <path d="M238 606l-38 66h76Z"/>
+      <path d="M238 566l-30 52h60Z"/>
+      <path d="M238 534l-22 40h44Z"/>
+    </g>
+    <g fill="#63CBAD" transform="translate(1240 26) scale(.68)">
+      <path d="M238 606l-38 66h76Z"/>
+      <path d="M238 566l-30 52h60Z"/>
+      <path d="M238 534l-22 40h44Z"/>
+    </g>
+  </g>
+
+  <!-- 小房子 -->
+  <g transform="translate(760 560)">
+    <path d="M-6 64h132v86H-6Z" fill="#FFEFDD" stroke="#3A2E45" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-22 66 60-2l82 68Z" fill="#FF9E7A" stroke="#3A2E45" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="26" y="96" width="30" height="54" rx="4" fill="#C6A9FF" stroke="#3A2E45" stroke-width="4"/>
+    <rect x="74" y="96" width="30" height="30" rx="4" fill="#FFE7A8" stroke="#3A2E45" stroke-width="4"/>
+    <path d="M89 96v30M74 111h30" stroke="#3A2E45" stroke-width="3.4"/>
+    <rect x="86" y="20" width="16" height="26" rx="3" fill="#FFEFDD" stroke="#3A2E45" stroke-width="4"/>
+  </g>
+
+  <!-- 前景丘陵 -->
+  <path d="M0 762c190-70 340-96 520-58 150 32 260 66 430 52 170-14 300-58 490-24v88H0Z" fill="url(#ha-near)"/>
+  <g fill="#FFD9BF" opacity=".7">
+    <ellipse cx="180" cy="806" rx="120" ry="34"/>
+    <ellipse cx="1260" cy="800" rx="150" ry="40"/>
+  </g>
+
+  <!-- 漂浮的小玻璃球 -->
+  <g>
+    <circle cx="1042" cy="420" r="34" fill="url(#ha-orb)" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2"/>
+    <circle cx="1030" cy="408" r="9" fill="#FFFFFF" opacity=".85"/>
+    <circle cx="1300" cy="330" r="20" fill="url(#ha-orb)" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2"/>
+    <circle cx="1292" cy="322" r="5" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="880" cy="238" r="14" fill="url(#ha-orb)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6"/>
+  </g>
+
+  <!-- 小花 -->
+  <g stroke="#3A2E45" stroke-width="2.6" stroke-linecap="round">
+    <g transform="translate(330 742)">
+      <path d="M0 0v26" stroke="#7A6B44"/>
+      <circle cx="0" cy="-4" r="6" fill="#FFE9A8"/>
+      <circle cx="0" cy="-16" r="5" fill="#FFFFFF"/>
+      <circle cx="11" cy="-8" r="5" fill="#FFFFFF"/>
+      <circle cx="-11" cy="-8" r="5" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(372 752) scale(.8)">
+      <path d="M0 0v22" stroke="#7A6B44"/>
+      <circle cx="0" cy="-4" r="6" fill="#FFD1E2"/>
+      <circle cx="0" cy="-14" r="4.6" fill="#FFFFFF"/>
+      <circle cx="10" cy="-7" r="4.6" fill="#FFFFFF"/>
+      <circle cx="-10" cy="-7" r="4.6" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

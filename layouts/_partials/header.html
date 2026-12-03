@@ -1,0 +1,31 @@
+{{- /* 悬浮玻璃导航：滚动超过 40px 后收紧成小胶囊 */ -}}
+<header class="header" id="site-header">
+    <nav class="nav" id="nav">
+        <a class="nav-brand" href="{{ "" | absLangURL }}" aria-label="{{ site.Title }}">
+            <span class="nav-avatar-wrap">
+                <img class="nav-avatar" src="/avatar.svg" alt="" width="30" height="30">
+            </span>
+            <span class="nav-web">{{ site.Params.label.text | default site.Title }}</span>
+        </a>
+
+        <ul id="menu" class="menu">
+            {{- range site.Menus.main }}
+            {{- $url := .URL | absLangURL }}
+            {{- $active := or (eq $url $.Permalink) (and (ne .URL "/") (hasPrefix $.Permalink $url)) }}
+            <li>
+                <a href="{{ .URL | absLangURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+            </li>
+            {{- end }}
+        </ul>
+
+        <div class="nav-tools">
+            <a class="icon-btn search-btn" href="{{ "search/" | absLangURL }}" aria-label="搜索" title="搜索 (Alt + /)">
+                {{- partial "icon.html" (dict "name" "search" "size" 17) -}}
+            </a>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色" title="切换深浅色 (Alt + T)">
+                <span class="theme-sun">{{- partial "icon.html" (dict "name" "sun" "size" 17) -}}</span>
+                <span class="theme-moon">{{- partial "icon.html" (dict "name" "moon" "size" 17) -}}</span>
+            </button>
+        </div>
+    </nav>
+</header>

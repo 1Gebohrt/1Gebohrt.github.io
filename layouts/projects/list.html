@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $projects := (hugo.Data.profile).projects | default slice -}}
+<div class="page-wrap">
+  <header class="list-head">
+    <div class="list-head-inner">
+      <span class="sticker sticker-mint">项目</span>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="list-desc">{{ . }}</p>{{ end }}
+      <p class="list-count">一共 {{ len $projects }} 个，还在慢慢做</p>
+    </div>
+    <div class="list-deco" aria-hidden="true">
+      <span class="deco-blob d1"></span>
+      <span class="deco-blob d2"></span>
+      <span class="deco-star">✦</span>
+    </div>
+  </header>
+
+  <div class="project-grid">
+    {{- range $projects }}
+    <article class="project-card glass reveal">
+      <div class="project-head">
+        <span class="project-badge">{{ .status | default "在做" }}</span>
+        {{- with .stack }}
+        <ul class="project-stack">
+          {{- range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+      </div>
+      <h2>{{ .name }}</h2>
+      <p class="project-summary">{{ .summary }}</p>
+      {{- with .role }}<p class="project-role">角色：{{ . }}</p>{{ end }}
+      <div class="project-foot">
+        {{- with .link }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "github" "size" 15) }} 仓库</a>{{ end }}
+        {{- with .site }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "external" "size" 15) }} 线上</a>{{ end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+
+  {{- .Content }}
+</div>
+{{ end }}

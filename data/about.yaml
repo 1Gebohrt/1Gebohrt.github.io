@@ -1,0 +1,103 @@
+# =============================================================
+#  关于页数据（layouts/about/list.html 读取）
+# =============================================================
+
+hero:
+  avatar: "/avatar.svg"
+  name: "Gebohrt"
+  role: "写代码的人 / 记录生活的人"
+  lead: "一个喜欢把东西拆开看看里面怎么转的人。"
+  quote: "把复杂的事情讲轻一点，是我一直在练的手艺。"
+  paragraphs:
+    - "我是 Gebohrt。白天和代码打交道，晚上把白天没想明白的事写下来。"
+    - "这个站点没有评论区，也没有广告。它更像一本摊在桌上的笔记本——写下来的东西先说服我自己，再拿去给别人看。"
+    - "如果你在文章里发现了错误，或者只是想打个招呼，欢迎发邮件给我。"
+
+# 关于页右上的随手记 / 设定
+facts:
+  - k: "坐标"
+    v: "某个需要开空调的城市"
+  - k: "时区"
+    v: "UTC+8，夜猫子"
+  - k: "常用"
+    v: "VS Code、Obsidian、Windows Terminal"
+  - k: "在读"
+    v: "《计算机程序的构造和解释》"
+  - k: "这个站"
+    v: "Hugo + PaperMod，样式全手写"
+
+# 现在进行时（列表）
+now:
+  title: "最近在做"
+  items:
+    - "维护这个小站，保持每月至少一篇的输出节奏"
+    - "把零散的小脚本整理成能开源的项目"
+    - "重读《计算机程序的构造和解释》，边读边做笔记"
+    - "练习画画，目标是能给自己的文章配插画"
+
+# 技能：用 tag 云的样子展示
+skills:
+  - title: "会写一点"
+    tint: "peach"
+    items: ["Python", "C / C++", "JavaScript", "HTML / CSS", "SQL"]
+  - title: "会折腾一点"
+    tint: "lilac"
+    items: ["Windows", "Linux", "Nginx", "Docker", "Git"]
+  - title: "会摆弄一点"
+    tint: "mint"
+    items: ["VS Code", "Figma", "Obsidian", "Hugo", "Markdown"]
+
+# 时间线
+timeline:
+  - time: "2023"
+    title: "第一次把电脑搞崩，然后救回来"
+    desc: "重装系统、分区、装驱动，折腾了整整两天。那之后开始觉得「知道系统怎么运作」是件很有安全感的事。"
+  - time: "2024"
+    title: "从抄代码到写代码"
+    desc: "开始用 Python 写真正有人用的小脚本，第一次体会到「做出来的东西能省下别人时间」的快乐。"
+  - time: "2025"
+    title: "开始认真记录"
+    desc: "发现很多坑踩过第二次还是会踩，于是决定把过程写下来。写作反过来逼着我把事情想清楚。"
+  - time: "2026"
+    title: "搭起这个站点"
+    desc: "用 Hugo 把散落在各处的笔记收拢到一处，顺便把首页画成了自己想要的样子。"
+
+# 喜欢的东西（卡片）
+loves:
+  - emoji: "📚"
+    title: "阅读"
+    desc: "技术书之外偏爱科幻和随笔，喜欢那种把复杂事情讲得很轻的作者。"
+  - emoji: "🎨"
+    title: "画点画"
+    desc: "对排版、留白和动效有执念，本站的插画和每一处间距都是手调的。"
+  - emoji: "🎧"
+    title: "听歌"
+    desc: "写代码时的背景音：后摇、City Pop，以及大量重复播放的 Lo-fi。"
+  - emoji: "☕"
+    title: "咖啡"
+    desc: "手冲入门选手，喝不出太多风味，但很享受那十分钟的专注。"
+
+guides:
+  - title: "这个站是怎么搭的"
+    desc: "Hugo + PaperMod，所有布局与样式手写，没有前端框架。"
+    url: "/posts/"
+  - title: "想看我写过什么"
+    desc: "文章、教程、随笔，按时间倒序排好了。"
+    url: "/archives/"
+  - title: "想交换友链"
+    desc: "把站名、地址和一句话简介发给我就行。"
+    url: "/friends/"
+
+contacts:
+  - icon: "github"
+    label: "GitHub"
+    value: "github.com/gebohrt"
+    url: "https://github.com/gebohrt"
+  - icon: "mail"
+    label: "邮箱"
+    value: "hello@example.com"
+    url: "mailto:hello@example.com"
+  - icon: "rss"
+    label: "订阅"
+    value: "RSS / Atom"
+    url: "/index.xml"

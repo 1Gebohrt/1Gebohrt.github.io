@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="not-found-page">
+  <div class="nf-art">
+    <img src="{{ "avatar.svg" | relURL }}" alt="" width="200" height="200" class="nf-avatar">
+  </div>
+  <h1>404</h1>
+  <p>这一页好像被我弄丢了。<br>要不要回首页坐一会儿？</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "" | relURL }}">回到首页</a>
+    <a class="btn btn-ghost" href="{{ "archives/" | relURL }}">看看归档</a>
+  </div>
+</div>
+{{ end }}

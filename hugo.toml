@@ -1,0 +1,179 @@
+# =============================================================
+#  Gebohrt 个人博客 — 站点配置
+#  文案：data/profile.yaml、data/about.yaml、data/friends.yaml
+#  样式：assets/css/extended/*.css
+#  布局：layouts/*
+# =============================================================
+
+baseURL = "https://gebohrt.example.com/"
+locale = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "Gebohrt"
+theme = "PaperMod"
+enableRobotsTXT = true
+hasCJKLanguage = true
+enableEmoji = true
+copyright = "© 2026 Gebohrt"
+
+[pagination]
+  pagerSize = 9
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+
+  [[related.indices]]
+    name = "tags"
+    weight = 60
+
+  [[related.indices]]
+    name = "date"
+    weight = 10
+    pattern = "2006"
+
+[params]
+  env = "production"
+  title = "Gebohrt"
+  description = "Gebohrt 的小站：技术笔记、生活随笔和一点点插画。慢慢写，认真活。"
+  keywords = ["Gebohrt", "博客", "技术笔记", "生活随笔", "教程"]
+  author = "Gebohrt"
+  DateFormat = "2006-01-02"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = false
+  ShowPostNavLinks = true
+  ShowShareButtons = false
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  disableSpecial1stPost = true
+  disableScrollToTop = false
+  comments = false
+  hidemeta = false
+  hideSummary = false
+  showtoc = true
+  tocopen = false
+
+  [params.fx]
+    banner = true
+    tilt = true
+    reveal = true
+
+  [params.assets]
+    disableHLJS = true
+    favicon = "/favicon.svg"
+    favicon16x16 = "/favicon.svg"
+    favicon32x32 = "/favicon.svg"
+    apple_touch_icon = "/apple-touch-icon.png"
+    theme_color = "#fff8f2"
+
+  [params.label]
+    text = "Gebohrt"
+    icon = "/avatar.svg"
+    iconHeight = 28
+
+  [params.profileMode]
+    enabled = false
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/gebohrt"
+
+  [[params.socialIcons]]
+    name = "mail"
+    url = "mailto:hello@example.com"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.cover]
+    hidden = true
+
+  [params.footer]
+    hideCopyright = false
+    text = "用文字留住一点光"
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    ignoreDiacritics = true
+    ignoreLocation = true
+    includeScore = true
+    minMatchCharLength = 2
+    shouldSort = true
+    threshold = 0.4
+    keys = ["title", "permalink", "summary", "content"]
+
+[[menu.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "notes"
+  name = "教程"
+  url = "/notes/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "life"
+  name = "随笔"
+  url = "/life/"
+  weight = 40
+
+[[menu.main]]
+  identifier = "projects"
+  name = "项目"
+  url = "/projects/"
+  weight = 50
+
+[[menu.main]]
+  identifier = "friends"
+  name = "友链"
+  url = "/friends/"
+  weight = 60
+
+[[menu.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 70
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    anchorLineNos = false
+    guessSyntax = false
+    tabWidth = 4
+    style = "catppuccin-mocha"
+
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4

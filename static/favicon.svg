@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Gebohrt">
+  <defs>
+    <linearGradient id="f-bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFCFA8"/>
+      <stop offset=".5" stop-color="#FFC1DC"/>
+      <stop offset="1" stop-color="#C9C2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#f-bg)"/>
+  <path d="M19 27c-2-8-1-13 2-14 3-1 6 3 8 8Z" fill="#FFF7F2" stroke="#3A2E45" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M45 27c2-8 1-13-2-14-3-1-6 3-8 8Z" fill="#FFF7F2" stroke="#3A2E45" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 18c10 0 16 7 16 17s-6 16-16 16-16-6-16-16 6-17 16-17Z" fill="#FFFBF9" stroke="#3A2E45" stroke-width="2.8"/>
+  <path d="M24 34c1.6-3 5-3 6.4 0M34 34c1.6-3 5-3 6.4 0" fill="none" stroke="#3A2E45" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="24" cy="39" rx="3.4" ry="2" fill="#FF9FBE" opacity=".7"/>
+  <ellipse cx="40" cy="39" rx="3.4" ry="2" fill="#FF9FBE" opacity=".7"/>
+  <path d="M30 40c1 2 3 2 4 0" fill="none" stroke="#3A2E45" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

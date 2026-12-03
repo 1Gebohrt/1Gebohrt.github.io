@@ -1,0 +1,15 @@
+# Hugo 本地产物
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 编辑器和系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 预览截图、临时文件
+.preview/
+*.log

@@ -1,0 +1,45 @@
+{{- /* 文章卡片：封面配色按序号轮换，emoji 由标签/分类决定；参数为 dict "page" "i" */ -}}
+{{- $page := . -}}
+{{- $i := 0 -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $i = .i | default 0 -}}
+{{- end -}}
+{{- $tints := slice "peach" "lilac" "mint" "sky" "lemon" -}}
+{{- $tint := index $tints (mod (int $i) (len $tints)) -}}
+{{- $emojiMap := dict
+  "Hugo" "🧱" "Python" "🐍" "Windows" "🪟" "Git" "🌿" "写作" "✍️" "调试" "🐛"
+  "生活" "🌤️" "教程" "📘" "技术" "💡" "随笔" "🍃" "工具" "🧰" "思考" "🫧"
+  "建站" "🏡" "工程习惯" "🧭" "Linux" "🐧" "设计" "🎨"
+-}}
+{{- $emoji := "✨" -}}
+{{- range first 1 ($page.Params.tags | default slice) -}}
+  {{- with index $emojiMap . }}{{ $emoji = . }}{{ end -}}
+{{- end -}}
+{{- range first 1 ($page.Params.categories | default slice) -}}
+  {{- with index $emojiMap . }}{{ if eq $emoji "✨" }}{{ $emoji = . }}{{ end }}{{ end -}}
+{{- end -}}
+
+<article class="post-card reveal">
+  <a class="post-card-link" href="{{ $page.RelPermalink }}">
+    <div class="post-cover tint-{{ $tint }}">
+      <span class="cover-emoji">{{ $emoji }}</span>
+      <span class="cover-ring r1" aria-hidden="true"></span>
+      <span class="cover-ring r2" aria-hidden="true"></span>
+      <span class="cover-dots" aria-hidden="true"></span>
+      <span class="cover-time">{{ $page.Date.Format "01·02" }}</span>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        {{- with $page.Params.categories }}<span class="chip">{{ index . 0 }}</span>{{ end }}
+        <span class="meta-sep">·</span>
+        <span>{{ $page.ReadingTime }} 分钟</span>
+      </div>
+      <h3 class="post-title">{{ $page.Title }}</h3>
+      <p class="post-desc">{{ $page.Summary | plainify | truncate 72 }}</p>
+      <span class="post-more">
+        读一读 {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}
+      </span>
+    </div>
+  </a>
+</article>

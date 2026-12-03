@@ -1,0 +1,32 @@
+{{- define "main" }}
+<section class="search-page">
+  <header class="list-head">
+    <div class="list-head-inner">
+      <span class="sticker sticker-lilac">搜索</span>
+      <h1>找点什么？</h1>
+      <p class="list-desc">直接敲关键词就行，标题、简介和正文都会被翻一遍。按 <kbd>/</kbd> 可以从任何页面跳到这里。</p>
+    </div>
+    <div class="list-deco" aria-hidden="true">
+      <span class="deco-blob d1"></span>
+      <span class="deco-blob d2"></span>
+      <span class="deco-star">✦</span>
+    </div>
+  </header>
+
+  <div id="searchbox" class="searchbox glass">
+    {{ partial "icon.html" (dict "name" "search" "size" 20 "class" "searchbox-icon") }}
+    <input id="searchInput" disabled type="search" autocomplete="off" maxlength="64"
+      aria-label="搜索站内文章" placeholder="{{ .Params.placeholder | default "输入关键词，比如 Hugo、Windows、写作…" }}">
+    <span class="searchbox-key" aria-hidden="true">/</span>
+  </div>
+
+  <ul id="searchResults" class="searchResults" aria-label="搜索结果"></ul>
+
+  <div class="search-hint" id="searchHint">
+    <span class="search-hint-emoji" aria-hidden="true">🌱</span>
+    <p>还没开始找。试试 <button type="button" class="search-try" data-q="Hugo">Hugo</button>、<button type="button" class="search-try" data-q="Windows">Windows</button>、<button type="button" class="search-try" data-q="写作">写作</button> 这些词。</p>
+  </div>
+
+  <p class="search-empty" id="searchEmpty" hidden>没有找到相关的内容，换个词试试？</p>
+</section>
+{{- end }}

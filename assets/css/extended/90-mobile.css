@@ -1,0 +1,302 @@
+/* ===========================================================
+   90-mobile.css — 响应式收尾
+   =========================================================== */
+
+@media (max-width: 1080px) {
+  .post-grid,
+  .mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .love-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu a {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    gap: 8px;
+    padding: 7px 8px;
+  }
+
+  .nav-web {
+    display: none;
+  }
+
+  .menu {
+    justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 0;
+    padding-bottom: 22px;
+  }
+
+  .hero-copy {
+    max-width: 470px;
+    margin-right: auto;
+  }
+
+  .hero-card-float {
+    align-self: flex-start;
+    animation: none;
+  }
+
+  .stats {
+    width: 100%;
+    margin-top: -20px;
+    padding: 14px 10px;
+  }
+
+  .friends-me {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-card.span-2 {
+    grid-column: span 1;
+  }
+
+  .skill-groups,
+  .guide-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .list-deco {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 15.5px;
+  }
+
+  .main {
+    padding: 92px 16px 0;
+  }
+
+  .header {
+    top: 10px;
+    padding: 0 12px;
+  }
+
+  .post-grid,
+  .mini-grid,
+  .friend-grid,
+  .project-grid,
+  .skill-groups,
+  .guide-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-card {
+    border-radius: 28px;
+  }
+
+  .hero-copy {
+    max-width: none;
+    border-radius: 24px;
+    padding: 22px 20px;
+  }
+
+  .hero-title {
+    margin-top: 12px;
+  }
+
+  .hero-sub {
+    margin-bottom: 18px;
+  }
+
+  .hero-sub br {
+    display: none;
+  }
+
+  .hero-card-float {
+    margin-bottom: 0;
+  }
+
+  .stats {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .stats li {
+    flex: 1 1 44%;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .stats li + li {
+    border-left: none;
+  }
+
+  .stats li:nth-child(2) {
+    border-left: 1px dashed rgba(125, 114, 144, 0.22);
+  }
+
+  .section {
+    margin: 40px 0;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .section-more {
+    padding-bottom: 0;
+  }
+
+  .post-single {
+    padding-top: 0;
+  }
+
+  .post-header {
+    padding: 24px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .post-content {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .post-content pre {
+    padding: 15px 16px;
+    font-size: 12.5px;
+    border-radius: 14px;
+  }
+
+  .paginav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paginav a.next {
+    text-align: left;
+  }
+
+  .ticker {
+    margin-top: 22px;
+  }
+
+  .archive-month {
+    padding-left: 14px;
+  }
+
+  .archive-entry::before {
+    left: -20px;
+  }
+
+  .footer {
+    padding: 20px 16px 30px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px 8px;
+    padding: 8px 10px;
+    border-radius: 22px;
+  }
+
+  .nav-brand {
+    margin-right: auto;
+  }
+
+  .nav-web {
+    display: inline;
+    font-size: 14px;
+  }
+
+  .nav-tools {
+    order: 1;
+  }
+
+  .main {
+    padding-top: 134px;
+  }
+
+  .menu {
+    order: 2;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 2px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu a {
+    padding: 5px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .nav-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-tools .icon-btn.search-btn {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 27px;
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .about-avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .love-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-cover {
+    height: 118px;
+  }
+}

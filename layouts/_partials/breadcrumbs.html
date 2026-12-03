@@ -1,0 +1,15 @@
+{{- /* 面包屑：首页 › 栏目 › 当前页（不带尾部箭头） */ -}}
+{{- if (.Param "ShowBreadCrumbs") -}}
+<nav class="breadcrumbs" aria-label="面包屑导航">
+  {{- $anc := .Ancestors.Reverse -}}
+  {{- if $anc -}}
+    {{- range $i, $bc := $anc -}}
+    <a href="{{ $bc.RelPermalink }}">{{ if eq $i 0 }}首页{{ else }}{{ $bc.Title }}{{ end }}</a>
+    <span class="bc-sep" aria-hidden="true">›</span>
+    {{- end -}}
+    <span class="bc-current" aria-current="page">{{ .Title }}</span>
+  {{- else -}}
+    <span class="bc-current" aria-current="page">{{ .Title }}</span>
+  {{- end -}}
+</nav>
+{{- end -}}

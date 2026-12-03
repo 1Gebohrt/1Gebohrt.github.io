@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{- $f := hugo.Data.friends -}}
+<div class="page-wrap">
+  <header class="list-head">
+    <div class="list-head-inner">
+      <span class="sticker sticker-peach">友链</span>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="list-desc">{{ . }}</p>{{ end }}
+      <p class="list-count">网络这么大，遇到同路人不容易</p>
+    </div>
+    <div class="list-deco" aria-hidden="true">
+      <span class="deco-blob d1"></span>
+      <span class="deco-blob d2"></span>
+      <span class="deco-star">✦</span>
+    </div>
+  </header>
+
+  <section class="friends-me glass reveal">
+    <div>
+      <h2>想和我交换友链？</h2>
+      <p>复制下面这段信息，放到你的友链页就行。看到之后我会尽快回访。</p>
+    </div>
+    <div class="friend-code">
+      <pre id="friend-code">名称：{{ $f.me.name }}
+简介：{{ $f.me.desc }}
+地址：{{ $f.me.url }}
+头像：{{ $f.me.avatar }}</pre>
+      <button class="btn btn-primary btn-sm" type="button" data-copy="#friend-code">复制信息</button>
+    </div>
+  </section>
+
+  {{- with $f.inspirations }}
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="sticker sticker-lilac">灵感来源</span>
+        <h2>这个站的样子，是从这些地方偷师的</h2>
+      </div>
+    </div>
+    <div class="friend-grid">
+      {{- range . }}
+      <a class="friend-card glass tint-{{ .tint }} reveal" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="friend-emoji">{{ .emoji }}</span>
+        <span class="friend-main">
+          <strong>{{ .name }}</strong>
+          <small>{{ .desc }}</small>
+          <span class="friend-tags">{{ range .tags }}<i>#{{ . }}</i>{{ end }}</span>
+        </span>
+        {{- partial "icon.html" (dict "name" "arrow-up-right" "size" 16) -}}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $f.friends }}
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="sticker sticker-mint">朋友们</span>
+        <h2>路过的话，去他们那里坐坐</h2>
+      </div>
+    </div>
+    <div class="friend-grid">
+      {{- range . }}
+      <a class="friend-card glass tint-{{ .tint }} reveal" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="friend-emoji">{{ .emoji }}</span>
+        <span class="friend-main">
+          <strong>{{ .name }}</strong>
+          <small>{{ .desc }}</small>
+          <span class="friend-tags">{{ range .tags }}<i>#{{ . }}</i>{{ end }}</span>
+        </span>
+        {{- partial "icon.html" (dict "name" "arrow-up-right" "size" 16) -}}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- .Content }}
+</div>
+{{ end }}

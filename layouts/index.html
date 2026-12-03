@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile -}}
+{{- $posts := where site.RegularPages "Section" "in" (slice "posts" "notes" "life") -}}
+{{- $count := len $posts -}}
+{{- $words := 0 -}}
+{{- range $posts }}{{ $words = add $words .WordCount }}{{ end -}}
+{{- $recent := first 6 ($posts.ByDate.Reverse) -}}
+
+<section class="hero-shell">
+  <div class="hero-card">
+    <div class="hero-bg">
+      {{- partial "hero-art.html" . -}}
+      <div class="hero-grain" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy glass">
+        <span class="hero-eyebrow">
+          <span class="dot"></span>{{ $p.banner.eyebrow }}
+        </span>
+        <h1 class="hero-title">{{ replace $p.banner.title "\n" "<br>" | safeHTML }}</h1>
+        <p class="hero-sub">{{ replace $p.banner.subtitle "\n" "<br>" | safeHTML }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ $p.banner.primaryUrl | relURL }}">
+            {{ $p.banner.primaryText }}
+            {{- partial "icon.html" (dict "name" "arrow-right" "size" 16) -}}
+          </a>
+          <a class="btn btn-ghost" href="{{ $p.banner.secondaryUrl | relURL }}">{{ $p.banner.secondaryText }}</a>
+        </div>
+        <div class="hero-mood">
+          <img src="{{ $p.avatar }}" alt="" width="26" height="26" class="hero-avatar">
+          <span>{{ $p.mood }}</span>
+        </div>
+      </div>
+
+      <a class="hero-card-float glass" href="{{ "about/" | relURL }}">
+        <span class="float-emoji">🌱</span>
+        <span class="float-text">
+          <strong>{{ $p.name }}</strong>
+          <small>{{ $p.role | default "慢慢写，认真活" }}</small>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <ul class="stats glass">
+    {{- range $p.stats }}
+    <li>
+      <strong>{{ if eq .dynamic "wordCount" }}{{ $words }}{{ else }}{{ if eq .dynamic "postCount" }}{{ $count }}{{ else }}{{ .value }}{{ end }}{{ end }}</strong>
+      <span>{{ .label }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {{- range $p.ticker }}<span>{{ . }}</span><i>✦</i>{{ end -}}
+    {{- range $p.ticker }}<span>{{ . }}</span><i>✦</i>{{ end -}}
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="sticker sticker-peach">最近更新</span>
+      <h2>刚写完的几篇，还热着</h2>
+    </div>
+    <a class="section-more" href="{{ "posts/" | relURL }}">全部文章 {{ partial "icon.html" (dict "name" "arrow-right" "size" 15) }}</a>
+  </div>
+
+  <div class="post-grid">
+    {{- range $i, $e := $recent }}
+      {{- partial "post-card.html" (dict "page" $e "i" $i) -}}
+    {{- end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="sticker sticker-lilac">日常</span>
+      <h2>我在做的事情</h2>
+    </div>
+  </div>
+
+  <div class="mini-grid">
+    {{- range $p.cards }}
+    <a class="mini-card glass tint-{{ .tint }} reveal" href="{{ .url | relURL }}">
+      <span class="mini-icon">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span>
+      <h3>{{ .title }}</h3>
+      <p>{{ .desc }}</p>
+      <span class="mini-link">去看看 {{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="outro glass">
+    <div class="outro-blob b1" aria-hidden="true"></div>
+    <div class="outro-blob b2" aria-hidden="true"></div>
+    <h2>{{ $p.outro.title }}</h2>
+    <p>{{ $p.outro.desc }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:{{ $p.outro.email }}">{{ partial "icon.html" (dict "name" "mail" "size" 16) }} 写信给我</a>
+      <a class="btn btn-ghost" href="{{ "index.xml" | absURL }}">{{ partial "icon.html" (dict "name" "rss" "size" 16) }} 订阅 RSS</a>
+    </div>
+  </div>
+</section>
+{{ end }}
