@@ -32,6 +32,7 @@ winget install --id Hugo.Hugo.Extended -e
 .\preview.ps1          # 本地预览，自动打开 http://localhost:1313/
 .\preview.ps1 -Draft   # 连草稿一起看
 .\preview.ps1 -Build   # 生成静态站点到 public/
+.\deploy.ps1 -User 用户名 -Push  # 发布到 GitHub Pages（见下文「部署」）
 ```
 
 也可以双击 `preview.cmd`。
@@ -87,12 +88,15 @@ gebohrt-blog/
 │  ├─ 50-search.css          # 搜索页
 │  └─ 90-mobile.css          # 响应式（放最后）
 ├─ static/
-│  ├─ avatar.svg             # 站点头像 / logo
-│  ├─ favicon.svg
+│  ├─ avatar.jpg             # 站点头像（换图后改 hugo.toml 第 50 行）
+│  ├─ avatar.svg             # 原来的手绘猫，留着备用
+│  ├─ favicon.svg            # 浏览器标签页小图标
 │  └─ js/site.js             # 交互：导航收缩、入场动画、视差、复制、进度条
 ├─ i18n/zh-cn.yaml           # 界面文案翻译
 ├─ themes/PaperMod/          # 主题（已随仓库放在这里）
+├─ .github/workflows/deploy.yml # 推送到 GitHub 自动构建并发布
 ├─ preview.ps1 / preview.cmd # 一键预览/构建
+├─ deploy.ps1                # 一键改 baseURL + 构建 + 推送上线
 └─ public/                   # 构建产物（已 gitignore）
 ```
 
@@ -162,16 +166,60 @@ draft: false
 
 ---
 
-## 部署
+## 部署（不用买域名）
 
-构建产物在 `public/`，任何静态托管都能用。以 **GitHub Pages** 为例：
+免费托管都会先送你一个二级域名。推荐 **GitHub Pages**：地址是 `https://你的用户名.github.io/`，免费、自带 HTTPS、推送即自动构建。
 
-1. 建仓库并推送本目录（`public/` 已在 `.gitignore`，不用提交）。
-2. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**，添加一个 Hugo 构建工作流（模板选 *Hugo* 即可）。
-3. **重要**：把 `hugo.toml` 里的 `baseURL = "https://gebohrt.example.com/"` 改成你的真实地址（`https://用户名.github.io/仓库名/`）。地址不对会导致样式、图片和 RSS 全部 404。
-4. 部署完成后访问该地址。
+### 第一次上线（约 5 分钟）
 
-Vercel / Netlify 也类似：构建命令 `hugo --minify`，输出目录 `public`，环境变量里的 Hugo 版本选 `extended`。
+1. 打开 https://github.com/new ，仓库名填 **`你的用户名.github.io`**，不要勾选 README / .gitignore / License（保持空仓库）。
+2. 在站点根目录跑一次：
+
+   ```powershell
+   .\deploy.ps1 -User 你的用户名
+   ```
+
+   它会做两件事：把 `hugo.toml` 的 `baseURL` 改成 `https://你的用户名.github.io/`，然后本地构建一遍确认没报错。
+3. 建仓库页面 → **Settings → Pages → Source** 选 **GitHub Actions**（别选 Deploy from a branch）。
+4. 推送：
+
+   ```powershell
+   git remote add origin https://github.com/你的用户名/你的用户名.github.io.git
+   git push -u origin main
+   ```
+
+   或者第 2 步直接加 `-Push`，脚本会连提交带推送一起做。
+5. 等仓库 **Actions** 里 *Deploy Hugo site to GitHub Pages* 变成绿勾，访问 `https://你的用户名.github.io/`。
+
+### 如果仓库名另有其名
+
+比如叫 `blog`，那就是「项目站点」，地址会带子路径：
+
+```powershell
+.\deploy.ps1 -User 你的用户名 -Repo blog
+```
+
+得到 `https://你的用户名.github.io/blog/`。子路径不需要你手算，工作流里的 `--baseURL "${{ steps.pages.outputs.base_url }}/"` 会自动取正确的值。
+
+### 以后每次更新
+
+```powershell
+.\deploy.ps1 -User 你的用户名 -Push
+```
+
+（想换提交信息：`-Message "新增一篇文章"`。）
+
+### 构建是怎么跑的
+
+`.github/workflows/deploy.yml`：push 到 `main` → 装 Hugo **0.171.0 extended** → `hugo --minify --gc` → 上传 `public/` → 部署到 Pages。
+`public/` 和 `resources/` 都在 `.gitignore` 里，**不要提交**，由 Actions 现场生成。
+
+> 想换 Hugo 版本，`deploy.yml` 里的 `HUGO_VERSION` 要与本地 `hugo version` 一致，否则本地能过、线上可能报错。
+
+### 换成别的托管
+
+- **Cloudflare Pages / Netlify**：构建命令 `hugo --minify`，输出目录 `public`，环境变量 `HUGO_VERSION=0.171.0`（必须 extended 版），不需要这个 workflow 文件。
+- **以后想绑自己的域名**（约 ¥30–90/年）：Pages → Custom domain 填域名，再去域名商加一条 CNAME 指向 `你的用户名.github.io`，最后勾上 Enforce HTTPS。
 
 ---
 
