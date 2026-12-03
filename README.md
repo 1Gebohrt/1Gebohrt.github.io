@@ -135,7 +135,13 @@ draft: false
 | 站点标题、描述、关键词、菜单、页脚版权 | `hugo.toml` |
 | 「分钟 / 字 / 目录 / 上一篇」等界面词 | `i18n/zh-cn.yaml` |
 
-头像换掉 `static/avatar.svg`（或改成你自己的图片放在 `static/`，再把 `hugo.toml` 的 `params.label.icon` 和 `data/profile.yaml` 里的路径改掉）。
+头像只在一处配置（`hugo.toml` 的 `[params] avatar`），换图两步：
+
+1. 把图片放进 `static/`，比如 `static/avatar.jpg`（正方形最好，非正方形会自动居中裁切成圆形）；
+2. 改 `hugo.toml` 第 50 行：`avatar = "/avatar.jpg"`。
+
+导航栏、首页小名片、关于页大头像、404 页会一起更新。`static/avatar.svg` 是自带的猫，留着也行。
+想把浏览器标签页的小图标也换掉，替换 `static/favicon.svg`（或改 `[params.assets]` 里的 `favicon` 指向新文件）。
 
 ---
 

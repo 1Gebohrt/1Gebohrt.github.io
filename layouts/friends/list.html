@@ -24,7 +24,7 @@
       <pre id="friend-code">名称：{{ $f.me.name }}
 简介：{{ $f.me.desc }}
 地址：{{ $f.me.url }}
-头像：{{ $f.me.avatar }}</pre>
+头像：{{ site.Params.avatar | default "/avatar.svg" | absURL }}</pre>
       <button class="btn btn-primary btn-sm" type="button" data-copy="#friend-code">复制信息</button>
     </div>
   </section>

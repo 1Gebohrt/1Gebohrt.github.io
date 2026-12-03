@@ -28,7 +28,7 @@
           <a class="btn btn-ghost" href="{{ $p.banner.secondaryUrl | relURL }}">{{ $p.banner.secondaryText }}</a>
         </div>
         <div class="hero-mood">
-          <img src="{{ $p.avatar }}" alt="" width="26" height="26" class="hero-avatar">
+          <img src="{{ site.Params.avatar | default "/avatar.svg" | relURL }}" alt="" width="26" height="26" class="hero-avatar">
           <span>{{ $p.mood }}</span>
         </div>
       </div>

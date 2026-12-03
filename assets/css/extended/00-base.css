@@ -255,6 +255,7 @@ img, svg {
   width: 34px;
   height: 34px;
   border-radius: 50%;
+  object-fit: cover;
   display: block;
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 6px 16px -8px rgba(86, 56, 110, 0.7);

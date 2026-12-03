@@ -3,7 +3,7 @@
 <div class="about">
   <header class="about-hero glass reveal">
     <div class="about-hero-glow" aria-hidden="true"></div>
-    <img class="about-avatar" src="{{ $a.hero.avatar }}" alt="{{ $a.hero.name }} 的头像" width="132" height="132">
+    <img class="about-avatar" src="{{ site.Params.avatar | default "/avatar.svg" | relURL }}" alt="{{ $a.hero.name }} 的头像" width="132" height="132">
     <div class="about-hero-text">
       <h1>{{ $a.hero.name }}</h1>
       <p class="about-role">{{ $a.hero.role }}</p>

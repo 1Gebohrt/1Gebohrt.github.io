@@ -46,6 +46,8 @@ copyright = "© 2026 Gebohrt"
   description = "Gebohrt 的小站：技术笔记、生活随笔和一点点插画。慢慢写，认真活。"
   keywords = ["Gebohrt", "博客", "技术笔记", "生活随笔", "教程"]
   author = "Gebohrt"
+  # 全站头像：换头像只改这一行 + 替换 static/ 里的图片文件
+  avatar = "/avatar.svg"
   DateFormat = "2006-01-02"
   defaultTheme = "auto"
   ShowReadingTime = true
