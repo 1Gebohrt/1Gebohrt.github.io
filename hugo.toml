@@ -73,15 +73,15 @@ copyright = "© 2026 Gebohrt"
 
   [params.assets]
     disableHLJS = true
-    favicon = "/favicon.svg"
-    favicon16x16 = "/favicon.svg"
-    favicon32x32 = "/favicon.svg"
+    favicon = "/favicon.ico"
+    favicon16x16 = "/favicon-16.png"
+    favicon32x32 = "/favicon-32.png"
     apple_touch_icon = "/apple-touch-icon.png"
     theme_color = "#fff8f2"
 
   [params.label]
     text = "Gebohrt"
-    icon = "/avatar.svg"
+    icon = "/avatar.jpg"
     iconHeight = 28
 
   [params.profileMode]
@@ -89,11 +89,11 @@ copyright = "© 2026 Gebohrt"
 
   [[params.socialIcons]]
     name = "github"
-    url = "https://github.com/gebohrt"
+    url = "https://github.com/1Gebohrt"
 
   [[params.socialIcons]]
     name = "mail"
-    url = "mailto:hello@example.com"
+    url = "mailto:2093658665@qq.com"
 
   [[params.socialIcons]]
     name = "rss"

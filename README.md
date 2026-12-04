@@ -90,7 +90,13 @@ gebohrt-blog/
 ├─ static/
 │  ├─ avatar.jpg             # 站点头像（换图后改 hugo.toml 第 50 行）
 │  ├─ avatar.svg             # 原来的手绘猫，留着备用
-│  ├─ favicon.svg            # 浏览器标签页小图标
+│  ├─ favicon.ico            # 浏览器标签页图标（16/32/48 多尺寸）
+│  ├─ favicon-16.png         # 标签页小图标
+│  ├─ favicon-32.png         # 标签页小图标（高分屏）
+│  ├─ favicon-192.png        # 添加到主屏 / PWA 图标
+│  ├─ favicon-512.png        # 分享卡片大图
+│  ├─ apple-touch-icon.png   # iOS 添加到主屏
+│  ├─ favicon.svg            # 最早的手绘猫图标，已不再引用，留着备用
 │  └─ js/site.js             # 交互：导航收缩、入场动画、视差、复制、进度条
 ├─ i18n/zh-cn.yaml           # 界面文案翻译
 ├─ themes/PaperMod/          # 主题（已随仓库放在这里）
@@ -145,7 +151,7 @@ draft: false
 2. 改 `hugo.toml` 第 50 行：`avatar = "/avatar.jpg"`。
 
 导航栏、首页小名片、关于页大头像、404 页会一起更新。`static/avatar.svg` 是自带的猫，留着也行。
-想把浏览器标签页的小图标也换掉，替换 `static/favicon.svg`（或改 `[params.assets]` 里的 `favicon` 指向新文件）。
+标签页图标（favicon）已经用同一张头像裁好了，五个尺寸分别是 `favicon.ico`、`favicon-16.png`、`favicon-32.png`、`favicon-192.png`、`favicon-512.png`、`apple-touch-icon.png`。想换的话，用同一套尺寸重新生成同名文件覆盖即可，HTML 里不用改；或者改 `[params.assets]` 让 `favicon` / `favicon16x16` / `favicon32x32` 指向新文件。
 
 ---
 

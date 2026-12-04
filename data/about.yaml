@@ -4,11 +4,11 @@
 
 hero:
   name: "Gebohrt"
-  role: "写代码的人 / 记录生活的人"
-  lead: "一个喜欢把东西拆开看看里面怎么转的人。"
-  quote: "把复杂的事情讲轻一点，是我一直在练的手艺。"
+  role: "正在学代码的学生 / 喜欢硬件的人"
+  lead: "正在学习代码的学生，喜欢硬件的人。"
+  quote: "作息不正常，但很热爱生活，苦谁都不能苦自己。"
   paragraphs:
-    - "我是 Gebohrt。白天和代码打交道，晚上把白天没想明白的事写下来。"
+    - "我是 Gebohrt。一个还在学写代码的学生，同时也对硬件着迷——喜欢把东西拆开，看看里面到底是怎么转的。"
     - "这个站点没有评论区，也没有广告。它更像一本摊在桌上的笔记本——写下来的东西先说服我自己，再拿去给别人看。"
     - "如果你在文章里发现了错误，或者只是想打个招呼，欢迎发邮件给我。"
 
@@ -90,12 +90,12 @@ guides:
 contacts:
   - icon: "github"
     label: "GitHub"
-    value: "github.com/gebohrt"
-    url: "https://github.com/gebohrt"
+    value: "github.com/1Gebohrt"
+    url: "https://github.com/1Gebohrt"
   - icon: "mail"
     label: "邮箱"
-    value: "hello@example.com"
-    url: "mailto:hello@example.com"
+    value: "2093658665@qq.com"
+    url: "mailto:2093658665@qq.com"
   - icon: "rss"
     label: "订阅"
     value: "RSS / Atom"

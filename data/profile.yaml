@@ -49,11 +49,11 @@ cards:
 outro:
   title: "如果你也在折腾同样的事"
   desc: "欢迎来信聊聊，或者从 RSS 订阅这里——更新不频繁，但每篇都认真写。"
-  email: "hello@example.com"
+  email: "2093658665@qq.com"
 
 links:
-  github: "https://github.com/gebohrt"
-  email: "mailto:hello@example.com"
+  github: "https://github.com/1Gebohrt"
+  email: "mailto:2093658665@qq.com"
 
 # 项目（/projects/ 页面的数据源，首页不展示）
 projects:
@@ -62,8 +62,8 @@ projects:
     role: "独立开发"
     stack: ["Hugo", "HTML/CSS/JS"]
     status: "运行中"
-    link: "https://github.com/gebohrt"
-    site: "https://gebohrt.example.com/"
+    link: "https://github.com/1Gebohrt"
+    site: "https://1Gebohrt.github.io/"
 
   - name: "待补充：第一个小工具"
     summary: "把项目名、一句话说明、技术栈和仓库链接填进来就会出现在这里。写清楚「解决了什么问题」比罗列技术名词更好看。"
